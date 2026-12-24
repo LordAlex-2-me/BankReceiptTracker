@@ -28,13 +28,13 @@ async def send_telegram_message(transaction):
     if isinstance(balance, float):
         balance = f"₦{balance:,.2f}"
 
-message = (
-    f"🏦 <b>FirstBank Alert</b>\n"
-    f"{arrow} <b>{label}:</b> ₦{sign}{amount}\n"
-    f"💰 <b>Balance:</b> {balance}"
-)
+    message = (
+        f"🏦 <b>FirstBank Alert</b>\n"
+        f"{arrow} <b>{label}:</b> ₦{sign}{amount}\n"
+        f"💰 <b>Balance:</b> {balance}"
+    )
 
-await bot.send_message(
+    await bot.send_message(
         chat_id=TELEGRAM_CHAT_ID,
         text=message,
         parse_mode='HTML'
