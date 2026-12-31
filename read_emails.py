@@ -1,6 +1,6 @@
 import base64
 import re
-from auth_test import authenticate  # reuse the auth function you already wrote
+from gmail_auth import authenticate
 from parse_email import extract_transaction
 from telegram_notifier import notify
 

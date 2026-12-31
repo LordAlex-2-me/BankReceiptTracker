@@ -1,6 +1,12 @@
 import os
 
-# Reads from environment variables on GitHub Actions
-# Falls back to hardcoded values when running locally
-TELEGRAM_TOKEN = os.environ.get('TELEGRAM_TOKEN', 'your-token-here')
-TELEGRAM_CHAT_ID = os.environ.get('TELEGRAM_CHAT_ID', 'your-chat-id-here')
+
+def _required_secret(name):
+    value = os.environ.get(name)
+    if not value:
+        raise ValueError(f"Required environment secret {name} is not set.")
+    return value
+
+
+TELEGRAM_TOKEN = _required_secret('TELEGRAM_TOKEN')
+TELEGRAM_CHAT_ID = _required_secret('TELEGRAM_CHAT_ID')

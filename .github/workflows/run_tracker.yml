@@ -23,7 +23,7 @@ jobs:
       # Step 3: Install dependencies
       - name: Install dependencies
         run: |
-          pip install google-auth google-auth-oauthlib google-auth-httplib2 google-api-python-client python-telegram-bot openpyxl
+          pip install google-auth google-auth-httplib2 google-api-python-client python-telegram-bot openpyxl
 
       # Step 4: Run the tracker
       - name: Run tracker
